@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bank Transaction Processing System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-wrap">
+      <header>
+        <h1>Bank Transaction Processing System Using Queue</h1>
+        <p class="subtitle">C backend + browser (see below)</p>
+      </header>
+
+      <section class="card">
+        <h2>How to run the full project in Chrome</h2>
+        <ol style="text-align: left; max-width: 42rem; margin: 0 auto; line-height: 1.6">
+          <li>
+            Open <strong>PowerShell</strong> in this folder and compile the server:
+            <pre
+              style="
+                background: #e3f2fd;
+                padding: 0.75rem;
+                border-radius: 8px;
+                overflow-x: auto;
+                font-size: 0.85rem;
+              "
+            ><code>gcc -std=c11 -Wall -Wextra -o bank_server.exe bank_server.c queue_core.c -lws2_32
+gcc -std=c11 -Wall -Wextra -o bank_queue.exe bank_queue.c queue_core.c</code></pre>
+          </li>
+          <li>Start the C HTTP server (must stay running): <code>.\bank_server.exe</code></li>
+          <li>
+            In Chrome, open:
+            <a href="http://127.0.0.1:8080/"><strong>http://127.0.0.1:8080/</strong></a>
+          </li>
+        </ol>
+        <p class="static-note" style="margin-top: 1.25rem">
+          The live UI uses the same <code>queue_core.c</code> queue as <code>bank_queue.exe</code>.
+          This static page is only a quick reference; the app is at the link above while the
+          server runs.
+        </p>
+      </section>
+
+      <footer>
+        Console menu program: <code>.\bank_queue.exe</code> — optional; uses the same queue
+        code if you run it in a separate terminal (separate process = separate queue).
+      </footer>
+    </div>
+  </body>
+</html>
